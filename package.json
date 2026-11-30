@@ -19,6 +19,7 @@
   "devDependencies": {
     "@adobe/eslint-config-aio-lib-config": "^4.0.0",
     "@jest/globals": "^29",
+    "aio-lib-state-v3": "npm:@adobe/aio-lib-state@^3.0.2",
     "esbuild": "^0.28.2",
     "eslint": "^8.57.1",
     "eslint-config-standard": "^17.1.0",
@@ -86,7 +87,8 @@
     "prepack": "npm run build:migration-action && oclif manifest && oclif readme --no-aliases",
     "postpack": "rm -f oclif.manifest.json",
     "version": "oclif readme --no-aliases && git add README.md",
-    "e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --collectCoverage=false --testRegex 'e2e/e2e.js'"
+    "e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --collectCoverage=false --testRegex 'e2e/e2e.js'",
+    "e2e:migrate": "npm run build:migration-action && node --experimental-vm-modules node_modules/jest/bin/jest.js --collectCoverage=false --testRegex 'e2e/migrate.e2e.js'"
   },
   "jest": {
     "collectCoverage": true,
