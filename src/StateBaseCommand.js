@@ -66,6 +66,7 @@ export class StateBaseCommand extends BaseCommand {
     this.state = await aioLibState.init({ region, ow: owOptions })
 
     this.rtNamespace = owOptions.namespace
+    this.region = region
   }
 
   /**
