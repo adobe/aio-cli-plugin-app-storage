@@ -19,6 +19,7 @@
   "devDependencies": {
     "@adobe/eslint-config-aio-lib-config": "^4.0.0",
     "@jest/globals": "^29",
+    "esbuild": "^0.28.2",
     "eslint": "^8.57.1",
     "eslint-config-standard": "^17.1.0",
     "eslint-plugin-import": "^2.31.0",
@@ -39,6 +40,7 @@
   },
   "files": [
     "bin/run.js",
+    "dist/migration-action.cjs",
     "oclif.manifest.json",
     "src"
   ],
@@ -80,7 +82,8 @@
     "lint": "eslint src test e2e",
     "unit-test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --setupFilesAfterEnv=./test/jest.setup.js --testMatch='**/*.test.js' --ci",
     "test": "npm run unit-test && npm run lint",
-    "prepack": "oclif manifest && oclif readme --no-aliases",
+    "build:migration-action": "esbuild src/migration/action.js --bundle --platform=node --target=node20 --format=cjs --minify --legal-comments=none --outfile=dist/migration-action.cjs",
+    "prepack": "npm run build:migration-action && oclif manifest && oclif readme --no-aliases",
     "postpack": "rm -f oclif.manifest.json",
     "version": "oclif readme --no-aliases && git add README.md",
     "e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --collectCoverage=false --testRegex 'e2e/e2e.js'"

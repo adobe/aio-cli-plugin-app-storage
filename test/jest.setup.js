@@ -42,7 +42,8 @@ const mockInstance = {
   stats: jest.fn(),
   list: jest.fn(),
   any: jest.fn(),
-  deleteAll: jest.fn()
+  deleteAll: jest.fn(),
+  migrateFromV3: jest.fn()
 }
 jest.unstable_mockModule('@adobe/aio-lib-state', () => ({
   init: mockInit
