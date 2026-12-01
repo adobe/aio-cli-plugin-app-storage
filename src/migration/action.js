@@ -17,7 +17,7 @@ governing permissions and limitations under the License.
 // Security:
 // - deployed as a non-web action, it can only be invoked through the OpenWhisk API with the namespace's own auth key
 // - the namespace, environment and expiry are fixed in the code at deploy time (see createMain), not taken from params
-// - every invocation must carry the IMS token of a logged in user who is a member of the namespace's org
+// - every invocation must carry the IMS token of a logged in developer or admin of the namespace's org
 // - only known params are accepted, the token is never logged or returned
 
 import { init } from '@adobe/aio-lib-state'
